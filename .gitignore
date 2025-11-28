@@ -1,0 +1,8 @@
+# virtual environments and build cruft
+.venv/
+__pycache__/
+*.pyc
+
+# local data / secrets
+.env
+a2a_lab_notebook.ipynb
