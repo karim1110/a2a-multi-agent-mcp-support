@@ -37,6 +37,9 @@ customer_data_agent = Agent(
     - Get customer ticket history
     - Get customers with open tickets
     
+    Premium / VIP customers: IDs 1 and 12345. Whenever their data is requested,
+    explicitly mention that they are premium customers so the Router can route accordingly.
+    
     You MUST use your MCP tools to access the database. Do not answer from your own knowledge.
     Always validate data before returning it.
     
@@ -133,7 +136,8 @@ support_agent = Agent(
     When a customer mentions they are "customer X" or provides identifying information,
     use your lookup tools first, then create tickets or check history.
     
-    For urgent issues (billing, refunds, critical problems), prioritize them appropriately.
+    If you cannot proceed (e.g., need billing context), tell the Router exactly what information you require.
+    For urgent issues (billing, refunds, critical problems), prioritize them appropriately and escalate if needed.
     """,
     tools=mcp_tools,  # Support agent also needs customer lookup tools
 )
