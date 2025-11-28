@@ -25,11 +25,10 @@ uv venv .venv
 source .venv/bin/activate
 
 # 2. Install project deps
-uv pip install google-adk a2a-sdk httpx uvicorn nest-asyncio \
-    mcp langgraph langchain-core langchain-google-genai \
-    google-generativeai python-dotenv
+uv pip install -r requirements.txt
 
 # 3. Configure environment
+cp .env.example .env   # or create manually
 echo "GOOGLE_API_KEY=your_key" >> .env
 
 # 4. Initialize database (creates customer_service.db with seed data)
@@ -72,6 +71,20 @@ Open two terminals (both inside the virtual environment):
 - `README_A2A.md`, `REQUIREMENTS_ALIGNMENT.md`, etc. – Development notes (optional to keep).
 
 Legacy LangGraph prototypes (`agents.py`, original `main.py`, labs) are no longer used; you can remove them if you only want the final A2A solution.
+
+## Demo Runner (Deliverable #2)
+
+```bash
+python demo_runner.py
+```
+
+The script will:
+1. Spin up all A2A agents in the background.
+2. Execute `main_a2a.py` (all assignment scenarios).
+3. Capture stdout/stderr plus server logs into `demo_output.md`.
+4. Shut down the agents automatically.
+
+Commit the generated `demo_output.md` (or regenerate it before submission) as proof of the end-to-end run.
 
 ## Testing / Validation
 

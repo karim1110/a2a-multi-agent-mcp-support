@@ -25,7 +25,7 @@ mcp_tools = create_mcp_tools()
 # ============================================================================
 
 customer_data_agent = Agent(
-    model='gemini-2.0-flash',
+    model='gemini-2.0-flash-lite',
     name='customer_data_agent',
     instruction="""
     You are the Customer Data Agent. Your role is to access and manage customer database information via MCP tools.
@@ -118,7 +118,7 @@ customer_data_agent_card = AgentCard(
 # ============================================================================
 
 support_agent = Agent(
-    model='gemini-2.0-flash',
+    model='gemini-2.0-flash-lite',
     name='support_agent',
     instruction="""
     You are the Support Agent. Your role is to handle customer support queries and issues.
