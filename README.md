@@ -30,7 +30,6 @@ uv pip install google-adk a2a-sdk httpx uvicorn nest-asyncio \
     google-generativeai python-dotenv
 
 # 3. Configure environment
-cp .env.example .env   # or create manually
 echo "GOOGLE_API_KEY=your_key" >> .env
 
 # 4. Initialize database (creates customer_service.db with seed data)
@@ -85,17 +84,3 @@ Legacy LangGraph prototypes (`agents.py`, original `main.py`, labs) are no longe
    - Multi-intent update + ticket history
 
 Because the agents are independent A2A services, you can also run MCP Inspector or any A2A client against `http://127.0.0.1:1002x` to verify cards and task execution.
-
-## Git Hygiene
-
-Recommended `.gitignore` entries:
-```
-.venv/
-__pycache__/
-*.pyc
-.env
-customer_service.db
-a2a_lab_notebook.ipynb
-```
-
-Regenerate the database via `database_setup.py` rather than committing it, and keep your API key only in `.env`.
